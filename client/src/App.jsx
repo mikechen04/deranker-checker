@@ -112,7 +112,7 @@ export default function App() {
               </div>
 
               <div className="stat-card highlight">
-                <div className="stat-label">score v2 % of playcount</div>
+                <div className="stat-label">% of sv2 plays compared to total playcount</div>
                 <div className="stat-value big">{formatPct(result.scorev2.percentOfPlaysSinceNov2022)}</div>
               </div>
             </div>
@@ -127,11 +127,11 @@ export default function App() {
                   <span>{formatInt(result.months.allTime)}</span>
                 </div>
                 <div className="breakdown-row">
-                  <span>monthly plays since nov 2022</span>
+                  <span>total playcount from nov 2022 onwards</span>
                   <span>{formatInt(result.months.sinceNov2022)}</span>
                 </div>
                 <div className="breakdown-row">
-                  <span>playcount excluding v2 plays</span>
+                  <span>playcount (across all modes) excluding v2 plays</span>
                   <span>{formatInt(result.playcount.sum)}</span>
                 </div>
                 <div className="breakdown-row muted modes-row">

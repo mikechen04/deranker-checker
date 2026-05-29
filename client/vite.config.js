@@ -7,8 +7,8 @@ export default defineConfig({
   server: {
     proxy: {
       // so the browser can just call /api/scorev2 without cors headaches
-      "/api": "http://localhost:5176",
-      "/health": "http://localhost:5176"
+      "/api": "http://localhost:5190",
+      "/health": "http://localhost:5190"
     }
   }
 });
