@@ -12,6 +12,29 @@ const app = express();
 
 const PORT = Number(process.env.PORT || 5174);
 
+// cors so github pages / custom domain can hit this api
+const allowedOrigins = [
+  "https://deranker.aheriez.cafe",
+  "https://mikechen04.github.io",
+  "http://localhost:5173",
+];
+if (process.env.FRONTEND_URL) {
+  allowedOrigins.push(process.env.FRONTEND_URL);
+}
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+  next();
+});
+
 app.get("/health", (req, res) => {
   res.json({ ok: true });
 });
