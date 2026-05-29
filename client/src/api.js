@@ -1,5 +1,8 @@
+// empty in dev (vite proxy), set VITE_API_URL in github actions for production backend
+const apiBase = import.meta.env.VITE_API_URL || "";
+
 export async function fetchScoreV2(username) {
-  const res = await fetch(`/api/scorev2?username=${encodeURIComponent(username)}`);
+  const res = await fetch(`${apiBase}/api/scorev2?username=${encodeURIComponent(username)}`);
   const text = await res.text();
   let data = null;
   try {
